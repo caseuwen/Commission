@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Weekly Commission Report</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f6f8fa;
+        text-align: center;
+        padding: 30px;
+    }
+    .report {
+        background: white;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        display: inline-block;
+        max-width: 500px;
+        text-align: left;
+    }
+    h2 {
+        color: #333;
+        text-align: center;
+    }
+    p {
+        font-size: 1.1em;
+        margin: 10px 0;
+    }
+</style>
+</head>
+<body>
+
+<script>
+    //Ask for salesperson name
+    let username = prompt("Enter your name:");
+    let subtotal = 0;
+    let saleInput;
+
+    //Posttest loop to collect sales
+    do {
+        saleInput = prompt("Enter sale amount in dollars (or type 'Done' to finish):");
+        if (saleInput !== null && saleInput.toLowerCase() !== "done") {
+            let saleAmount = parseFloat(saleInput);
+            if (!isNaN(saleAmount) && saleAmount > 0) {
+                subtotal += saleAmount;
+            } else {
+                alert("Please enter a valid number greater than 0.");
+            }
+        }
+    } while (saleInput !== null && saleInput.toLowerCase() !== "done");
+
+    // commission rate
+    let commissionRate = 0;
+    if (subtotal <= 0) {
+        commissionRate = 0;
+    } else if (subtotal < 500) {
+        commissionRate = 0.05;
+    } else if (subtotal < 1000) {
+        commissionRate = 0.10;
+    } else {
+        commissionRate = 0.15;
+    }
+
+    // Calculations
+    let commissionEarned = subtotal * commissionRate;
+    let totalEarnings = subtotal + commissionEarned;
+
+    // Formatting
+    let subtotalFormatted = subtotal.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    let commissionRateFormatted = (commissionRate * 100).toFixed(2) + "%";
+    let commissionEarnedFormatted = commissionEarned.toLocaleString("en-US", { style: "currency", currency: "USD" });
+    let totalEarningsFormatted = totalEarnings.toLocaleString("en-US", { style: "currency", currency: "USD" });
+
+    // Output Statement
+    document.write(`
+        <div class="report">
+            <h2>Hello ${username}, Here is your Weekly Commission Report.</h2>
+            <p>Your sales total is ${subtotalFormatted}, so your commission rate is ${commissionRateFormatted}.</p>
+            <p>Your total commission is ${commissionEarnedFormatted}.</p>
+            <p>Your total earnings are ${totalEarningsFormatted}.</p>
+        </div>
+    `);
+</script>
+
+</body>
+</html>
